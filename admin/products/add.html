@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Product — Admin</title>
+  <style>
+    :root {
+      --primary-color: #2a73e8;
+      --secondary-color: #f4f6fb;
+      --dark-text: #333;
+      --light-text: #777;
+      --white: #fff;
+      --border-radius: 8px;
+    }
+
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--secondary-color);
+  color: var(--dark-text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: var(--white);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.sidebar h2 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.sidebar a {
+  padding: 12px 20px;
+  color: var(--dark-text);
+  text-decoration: none;
+  display: block;
+  transition: background 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  margin: 0 10px;
+}
+
+/* Main layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.topbar {
+  background-color: var(--white);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.topbar .logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.add-product-section {
+  padding: 30px;
+}
+
+.add-product-section h1 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.product-form {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.image-upload img {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.submit-btn {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #1958c2;
+}
+
+
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="add-product.html" class="active">Add Product</a>
+    <a href="edit-product.html">Manage Products</a>
+    <a href="#">Orders</a>
+    <a href="#">Settings</a>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <span class="logo">SportStore Admin</span>
+      <button class="submit-btn" onclick="window.location.href='admin-login.html'">Logout</button>
+    </header>
+
+```
+<section class="add-product-section">
+  <h1>Add New Product</h1>
+  <form class="product-form" id="productForm">
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" id="productName" required />
+    </div>
+
+    <div class="form-group">
+      <label>Price ($)</label>
+      <input type="number" id="productPrice" min="0" required />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select id="productCategory" required>
+        <option value="">Select Category</option>
+        <option>Men</option>
+        <option>Women</option>
+        <option>Kids</option>
+        <option>Accessories</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Stock Quantity</label>
+      <input type="number" id="productStock" min="0" required />
+    </div>
+
+    <div class="form-group">
+      <label>Product Description</label>
+      <textarea id="productDescription" rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Upload Product Image</label>
+      <div class="image-upload">
+        <input type="file" id="productImage" accept="image/*" />
+        <img id="imagePreview" src="https://via.placeholder.com/80" alt="Preview" />
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Add Product</button>
+  </form>
+</section>
+
+
+  </div>
+
+  <script>
+    const imageInput = document.getElementById('productImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const form = document.getElementById('productForm');
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => (imagePreview.src = reader.result);
+        reader.readAsDataURL(file);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Product added successfully!');
+      form.reset();
+      imagePreview.src = 'https://via.placeholder.com/80';
+    });
+  </script>
+
+</body>
+</html>

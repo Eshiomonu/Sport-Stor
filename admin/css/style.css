@@ -1,0 +1,322 @@
+:root{
+  --accent: #0066cc;           /* primary brand color (change this) */
+  --accent-2: #00a3ff;        /* accent gradient end */
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --header-h: 76px;
+  --max-width: 1200px;
+  --glass: rgba(255,255,255,0.75);
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+    body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--secondary-color);
+  color: var(--dark-text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* login */
+    .login-container {
+      width: 100%;
+      max-width: 900px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      display: flex;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-left {
+      flex: 1;
+      background: #f4f5f7;
+    }
+
+    .login-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .login-right {
+      flex: 1;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right h1 {
+      color: #0d47a1;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-right .subtext {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #1976d2;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: #1976d2;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .login-btn:hover {
+      background: #0d47a1;
+      transform: translateY(-2px);
+    }
+
+    .social-login {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .social-login p {
+      color: #777;
+      margin-bottom: 0.8rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .google-btn,
+    .sso-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .google-btn:hover,
+    .sso-btn:hover {
+      background: #f1f1f1;
+      transform: translateY(-2px);
+    }
+
+    .google-btn img,
+    .sso-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .footer-note a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .login-container {
+        flex-direction: column;
+        max-width: 420px;
+      }
+
+      .login-left {
+        display: none;
+      }
+
+      .login-right {
+        padding: 2rem;
+      }
+    }
+
+    /* Dashboard */
+
+
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: var(--white);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.sidebar h2 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.sidebar a {
+  padding: 12px 20px;
+  color: var(--dark-text);
+  text-decoration: none;
+  display: block;
+  transition: background 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: var(--border-radius);
+  margin: 0 10px;
+}
+
+/* Main layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.topbar {
+  background-color: var(--white);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.topbar .logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.add-product-section {
+  padding: 30px;
+}
+
+.add-product-section h1 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.product-form {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.image-upload img {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.submit-btn {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #1958c2;
+}
